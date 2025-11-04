@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF‑8" />
+  <title>Compute Average or Fibonacci up to n</title>
+  <style>
+    body { font-family: sans-serif; padding: 1rem; }
+    .panel { padding: 1rem; border: 1px solid #aaa; margin‑bottom: 1rem; }
+    .panel.hidden { display: none; }
+    label { margin-right: 1rem; }
+    input[type="number"] { width: 4rem; }
+    pre { background: #f4f4f4; padding: 0.5rem; }
+  </style>
+</head>
+<body>
+
+  <section id="choosePanel" class="panel">
+    <label>
+      <input type="radio" name="operation" value="average">
+      Average of numbers 1 to n
+    </label>
+    <br>
+    <label>
+      <input type="radio" name="operation" value="fibonacci">
+      Fibonacci series up to n
+    </label>
+  </section>
+
+  <section id="ioPanel" class="panel hidden">
+  input:
+    <input id="nInput" type="number" min="0" step="1" />
+    <button id="goButton">Submit</button>
+ output:
+    <output id="output" type="number" />
+  </section>
+
+  <script>
+    const choosePanel = document.getElementById('choosePanel');
+    const ioPanel = document.getElementById('ioPanel');
+    const nInput = document.getElementById('nInput');
+    const output = document.getElementById('output');
+    const goButton = document.getElementById('goButton');
+
+    choosePanel.querySelectorAll('input[name="operation"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        ioPanel.classList.remove('hidden');
+        output.textContent = '';
+        nInput.value = '';
+        nInput.focus();
+      });
+    });
+
+    goButton.addEventListener('click', () => {
+      const n = parseInt(nInput.value, 10);
+      if (isNaN(n) || n < 0) {
+        output.textContent = 'Please enter a valid non‑negative integer.';
+        return;
+      }
+
+      const op = choosePanel.querySelector('input[name="operation"]:checked')?.value;
+      if (op === 'average') {
+        const avg = computeAverageUpto(n);
+        output.textContent = `Average of 1 through ${n} = ${avg}`;
+      } else if (op === 'fibonacci') {
+        const seq = computeFibonacciUpto(n);
+        output.textContent = `Fibonacci numbers ≤ ${n}:\n${seq.join(', ')}`;
+      } else {
+        output.textContent = 'Please select an operation.';
+      }
+    });
+
+   
+    function computeAverageUpto(n) {
+      
+      return n === 0 ? 0 : (n + 1) / 2;
+    }
+
+  
+    function computeFibonacciUpto(n) {
+      const result = [];
+      let a = 0, b = 1;
+      if (n >= 0) result.push(0);
+      while (b <= n) {
+        result.push(b);
+        [a, b] = [b, a + b];
+      }
+      return result;
+    }
+  </script>
+
+</body>
+</html>

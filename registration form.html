@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+    <style>
+        fieldset {
+            width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+
+        .header {
+            background-color: cornflowerblue;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"],
+        input[type="number"],
+        input[type="tel"],
+        input[type="date"] {
+            width: 100%;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        .form-buttons {
+            margin-top: 20px;
+        }
+
+        .form-buttons input {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<fieldset>
+    <div class="header">Registration</div>
+
+    <form name="frmregistration" id="frmregistration" method="post" action="#">
+
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required><br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required><br><br>
+
+        <label for="confirm_password">Confirm Password:</label>
+        <input type="password" id="confirm_password" name="confirm_password" required><br><br>
+
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"><br><br>
+
+        <label for="address">Address:</label>
+        
+        <textarea id="address" name="address" rows="4" style="width: 100%;"></textarea>
+<br><br>
+
+        <label>Gender:</label>
+        <input type="radio" id="male" name="gender" value="M">
+        <label for="male" style="display: inline;">Male</label>
+        <input type="radio" id="female" name="gender" value="F">
+        <label for="female" style="display: inline;">Female</label><br><br>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required><br><br>
+
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age"><Br><br>
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone"
+               pattern="[0-9]{10}" maxlength="10"
+               placeholder="Enter 10-digit number"
+               title="Phone number must be exactly 10 digits"
+               required><br><br>
+
+        <label for="email">Email ID:</label>
+        <input type="email" id="email" name="email"
+               placeholder="Enter your email"
+               required><br><br>
+
+        <label>
+            <input type="checkbox" name="chkAccept" required>
+            I accept the above terms and conditions
+        </label>
+
+        <div class="form-buttons">
+            <input type="submit" name="btnSubmit" value="Submit">
+            <input type="reset" name="btnCancel" value="cancel">
+        </div>
+
+    </form>
+</fieldset>
+
+</body>
+</html>

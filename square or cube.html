@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF‑8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Average or Fibonacci up to n</title>
+  <style>
+    body { font-family: sans-serif; margin: 1em; line-height: 1.5; }
+    #step2 { margin-top: 1.5em; }
+    #result { margin-top: 1em; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <div id="step1">
+    <form name="choiceForm">
+      <label>
+        <input type="radio" name="choice" value="average"> Average of numbers upto n 
+      </label><br>
+      <label>
+        <input type="radio" name="choice" value="fibonacci"> Fibonacci series (first n terms)
+      </label>
+    </form>
+  </div>
+
+  
+  <div id="step2" style="display:none;">
+    <h2 id="promptText"></h2>
+    <form id="calcForm">
+      <input type="number" id="inputN" name="n" min="0" required>
+      <button type="submit">Submit</button>
+    </form>
+    <div id="result"> <output type="text" > </div>
+  </div>
+
+  <script>
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const promptText = document.getElementById('promptText');
+    const resultDiv = document.getElementById('result');
+    const form = document.getElementById('calcForm');
+    let operation = null;
+
+    
+    document.choiceForm.addEventListener('change', e => {
+      operation = e.target.value;
+      promptText.textContent =
+        operation === 'average'
+      resultDiv.textContent = '';     
+      document.getElementById('inputN').value = '';
+      step2.style.display = 'block';
+      document.getElementById('inputN').focus();
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const raw = document.getElementById('inputN').value;
+      const n = parseInt(raw, 10);
+
+      if (isNaN(n) || n < 0) {
+        resultDiv.textContent = 'Please enter a number.';
+        return;
+      }
+
+      if (operation === 'average') {
+       
+        const avg = (n + 1) / 2;
+        resultDiv.textContent =
+          `Average of 1..${n} = ${avg}`;
+      }
+      else if (operation === 'fibonacci') {
+       
+        const fib = [];
+        if (n >= 1) fib.push(0);
+        if (n >= 2) fib.push(1);
+        for (let i = fib.length; i < n; i++) {
+          fib.push(fib[i - 1] + fib[i - 2]);
+        }
+        resultDiv.textContent =
+          n === 0
+            ? '(no terms)'
+            : `First ${n} Fibonacci term${n>1?'s':''}: ` + fib.join(', ');
+      }
+    });
+  </script>
+
+</body>
+</html>

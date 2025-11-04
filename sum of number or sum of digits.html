@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sum Options</title>
+  <style>
+    body { font-family: sans-serif; margin: 2em; }
+    input, button { padding: .5em; font-size: 1em; margin: .2em; }
+  </style>
+</head>
+<body>
+  <form id="computeForm">
+    <label>
+      <input type="radio" name="operation" value="sumTo" checked>
+      Sum of first n numbers
+    </label>
+    <label>
+      <input type="radio" name="operation" value="sumDigits">
+      Sum of digits
+    </label>
+    <br><br>
+    Enter number: <input type="number" id="n1" min="0">
+    <button type="button" id="Btn">Submit</button>
+    <br><br>
+    Result: <input type="text" id="txtRes" readonly style="width: 300px;">
+  </form>
+
+  <script>
+    // Sum of 1 + 2 + ... + n
+    function sumTo(n) {
+      // loop method
+      let sum = 0;
+      for (let i = 1; i <= n; i++) sum += i;
+      return sum;
+      // or formula: return n * (n + 1) / 2
+    }
+
+    // Sum of digits of n (iterative)
+    function sumOfDigits(n) {
+      n = Math.floor(Math.abs(n));
+      let sum = 0;
+      while (n > 0) {
+        sum += n % 10;
+        n = Math.floor(n / 10);
+      }
+      return sum;
+    }
+
+    document.getElementById('Btn').addEventListener('click', () => {
+      const num = parseInt(document.getElementById('n1').value, 10);
+      const resultField = document.getElementById('txtRes');
+      if (isNaN(num) || num < 0) {
+        resultField.value = 'Please enter a non-negative integer';
+        return;
+      }
+      const op = document.querySelector('input[name="operation"]:checked').value;
+      if (op === 'sumTo') {
+        resultField.value = `Sum from 1 to ${num} = ${sumTo(num)}`;
+      } else {
+        resultField.value = `Sum of digits in ${num} = ${sumOfDigits(num)}`;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF‑8" />
+  <title>Number Operations</title>
+  <style>
+    body { font-family: sans-serif; margin: 2em; }
+    input, button { padding: .5em; font-size: 1em; margin: .2em; }
+  </style>
+</head>
+<body>
+  <form id="computeForm">
+    <label>
+      <input type="radio" name="operation" value="maxOfThree" checked>
+      Find the largest of 3 numbers using conditional operator
+    </label>
+    <label>
+      <input type="radio" name="operation" value="factorial">
+      Factorial of a given number
+    </label>
+    <br><br>
+    Enter number(s):<br>
+    For max: three numbers separated by commas<br>
+    For factorial: one non‑negative integer<br>
+    <input type="text" id="n1" placeholder="e.g. 5 or 3,7,2">
+    <button type="button" id="Btn">Submit</button>
+    <br><br>
+    Result: <input type="text" id="txtRes" readonly style="width: 300px;">
+  </form>
+
+  <script>
+    function maxOfThree(a, b, c) {
+      return (a >= b && a >= c) ? a
+           : (b >= a && b >= c) ? b
+           : c;
+    }
+
+    function factorial(n) {
+      if (n < 0) return NaN;
+      let res = 1n;
+      for (let i = 2n; i <= BigInt(n); i++) {
+        res *= i;
+      }
+      return res;
+    }
+
+    document.getElementById('Btn').addEventListener('click', () => {
+      const input = document.getElementById('n1').value.trim();
+      const resultField = document.getElementById('txtRes');
+      const op = document.querySelector('input[name="operation"]:checked').value;
+
+      if (op === 'maxOfThree') {
+        const parts = input.split(',').map(x => Number(x.trim()));
+        if (parts.length !== 3 || parts.some(isNaN)) {
+          resultField.value = 'Please enter three valid numbers separated by commas';
+          return;
+        }
+        const [a,b,c] = parts;
+        const m = maxOfThree(a, b, c);
+        resultField.value = `Max of (${a}, ${b}, ${c}) = ${m}`;
+      } else if (op === 'factorial') {
+        const num = Number(input);
+        if (!Number.isInteger(num) || num < 0) {
+          resultField.value = 'Please enter a non-negative integer';
+          return;
+        }
+        const fact = factorial(num);
+        resultField.value = `${num}! = ${fact.toString()}`;
+      }
+    });
+  </script>
+</body>
+</html>
